@@ -1,5 +1,6 @@
 from django.db import models
 from decimal import Decimal
+
 from apps.products.models import Product
 from apps.products.utils import send_low_stock_alert
 
@@ -70,6 +71,14 @@ class InvoiceItem(models.Model):
         null=True
     )
 
+    # Item total for invoice template
+    @property
+    def item_total(self):
+
+        if self.price:
+            return self.price * self.quantity
+        return Decimal("0.00")
+
     def save(self, *args, **kwargs):
 
         # If new item
@@ -104,7 +113,7 @@ class InvoiceItem(models.Model):
 
         super().delete(*args, **kwargs)
 
-        # Recalculate total
+        # Recalculate invoice total
         invoice.calculate_total()
 
     def __str__(self):

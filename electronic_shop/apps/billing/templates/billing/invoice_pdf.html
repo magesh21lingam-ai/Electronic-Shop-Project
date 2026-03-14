@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial; }
+        h2 { text-align:center; }
+
+        table {
+            width:100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border:1px solid black;
+            padding:8px;
+            text-align:center;
+        }
+
+        .info p{
+            margin:4px 0;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h2>Electronic Shop Invoice</h2>
+
+<div class="info">
+
+<p><b>Invoice ID:</b> {{ invoice.id }}</p>
+<p><b>Customer:</b> {{ invoice.customer.name }}</p>
+<p><b>Phone:</b> {{ invoice.customer.phone }}</p>
+<p><b>Payment Method:</b> {{ invoice.payment_method }}</p>
+<p><b>Status:</b> {{ invoice.status }}</p>
+<p><b>Date:</b> {{ invoice.created_at }}</p>
+
+</div>
+
+<table>
+
+<tr>
+<th>Product</th>
+<th>Quantity</th>
+<th>Price</th>
+<th>Total</th>
+</tr>
+
+{% for item in invoice.items.all %}
+
+<tr>
+<td>{{ item.product.name }}</td>
+<td>{{ item.quantity }}</td>
+<td>{{ item.price }}</td>
+<td>{{ item.item_total }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<h3>Total Amount: {{ invoice.total }}</h3>
+
+</body>
+</html>
